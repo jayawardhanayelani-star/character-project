@@ -1,0 +1,51 @@
+<html>
+<head>
+<title>Snow White Characters</title>
+
+<script>
+
+function loadCharacters(){
+
+let characters = ["Snow White","The Evil Queen","Prince Florian (The Prince)","Grumpy","Dopey"];
+
+let select = document.getElementById("characterSelect");
+
+for(let i = 0; i < characters.length; i++){
+
+let option = document.createElement("option");
+
+option.text = characters[i];
+option.value = characters[i];
+
+select.add(option);
+
+}
+
+}
+
+function changeImage(){
+
+let selected = document.getElementById("characterSelect").value;
+
+document.getElementById("characterImage").src =
+"images/" + selected + ".jpg";
+
+}
+
+</script>
+
+</head>
+
+<body onload="loadCharacters()">
+
+<h2>Snow White Characters</h2>
+
+<select id="characterSelect" onchange="changeImage()">
+</select>
+
+<br><br>
+
+<img id="characterImage" width="200">
+
+</body>
+</html>
